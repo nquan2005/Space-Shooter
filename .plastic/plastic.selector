@@ -1,0 +1,4 @@
+repository "Space Shooter/Space Shooter@18968364126141@cloud"
+  path "/"
+    br "/main"
+    co "/main"
