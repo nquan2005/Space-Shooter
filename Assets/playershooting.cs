@@ -2,26 +2,37 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class playershooting : MonoBehaviour
+public class PlayerShooting : MonoBehaviour
 {
-public GameObject bulletPrefabs;
-public float shootingInterval;
-private float lastBulletTime;
-void Update()
-{
-if (Input.GetMouseButton(0))
-{
-if (Time.time - lastBulletTime >
-shootingInterval)
-{
-ShootBullet();
-lastBulletTime = Time.time;
-}
-}
-}
+    public GameObject bulletPrefabs;
+    public float shootingInterval = 0.2f;
+    public Vector3 bulletOffset = new Vector3(0f, 0.5f, 0f);
 
-private void ShootBullet()
-{
-Instantiate(bulletPrefabs, transform.position, transform.rotation);
-}
+    private float lastBulletTime;
+
+    void Update()
+    {
+        if (Input.GetMouseButton(0))
+        {
+            UpdateFiring();
+        }
+    }
+
+    private void UpdateFiring()
+    {
+        if (Time.time - lastBulletTime > shootingInterval)
+        {
+            ShootBullet();
+            lastBulletTime = Time.time;
+        }
+    }
+
+    private void ShootBullet()
+    {
+        Instantiate(
+            bulletPrefabs,
+            transform.position + bulletOffset,
+            transform.rotation
+        );
+    }
 }
